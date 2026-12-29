@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ShopMind.Api/ShopMind.Api.csproj" />
+    <Project Path="src/ShopMind.Core/ShopMind.Core.csproj" />
+    <Project Path="src/ShopMind.Infrastructure/ShopMind.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ShopMind.Tests/ShopMind.Tests.csproj" />
+  </Folder>
+</Solution>
