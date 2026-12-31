@@ -1,0 +1,60 @@
+﻿services:
+  shopmind-api:
+    build:
+      context: .
+      dockerfile: src/ShopMind.Api/Dockerfile
+    container_name: shopmind-api
+    restart: unless-stopped
+    ports:
+      - "5080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - AI__GitHubModels__ApiKey=${GITHUB_MODELS_API_KEY:-}
+      - AI__Gemini__ApiKey=${GEMINI_API_KEY:-}
+      - Qdrant__Host=qdrant
+      - Qdrant__Port=6334
+      - ConnectionStrings__Redis=redis:6379
+    depends_on:
+      - qdrant
+      - redis
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: shopmind-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # REST API & Web Dashboard
+      - "6334:6334"   # gRPC API
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  redis:
+    image: redis:7-alpine
+    container_name: shopmind-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # فعلاً کامنت شده تا زمان نیاز به مدل‌های آفلاین
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: shopmind-ollama
+  #   restart: unless-stopped
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: all
+  #             capabilities: [gpu]
+
+volumes:
+  qdrant_data:
+  redis_data:
+  # ollama_data:
