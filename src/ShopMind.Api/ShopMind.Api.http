@@ -1,6 +1,9 @@
-@ShopMind.Api_HostAddress = http://localhost:5132
+### 3. تست سقف توکن و بریده شدن جواب (Short - MaxOutputTokens = 25) - به finishReason دقت کن!
+POST http://localhost:5132/api/chat/ask
+Content-Type: application/json
 
-GET {{ShopMind.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
+{
+  "question": "یک توضیح کامل درباره مزایای خرید آنلاین و روش‌های ارسال بده.",
+  "provider": "gemini",
+  "mode": "Short"
+}
