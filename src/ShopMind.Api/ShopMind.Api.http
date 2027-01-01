@@ -1,9 +1,8 @@
-### 3. تست سقف توکن و بریده شدن جواب (Short - MaxOutputTokens = 25) - به finishReason دقت کن!
+### 3. چت با مدل پیش‌فرضِ دیتابیس (بدون اینکه اسم مدل رو بدیم!)
 POST http://localhost:5132/api/chat/ask
 Content-Type: application/json
 
 {
-  "question": "یک توضیح کامل درباره مزایای خرید آنلاین و روش‌های ارسال بده.",
-  "provider": "gemini",
-  "mode": "Short"
+  "question": "سلام! به نظرت چه ساعتی برای خرید آنلاین بهتره؟",
+  "mode": "Support"
 }
